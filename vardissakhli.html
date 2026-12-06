@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ვარდის სახლი — პრემიუმ ვარდები თბილისში</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#b81d3a;--rose-dark:#8c1329;--rose-soft:#f8eef0;
+  --ink:#1a1615;--ink-soft:#3d3535;--muted:#8a7f80;
+  --cream:#faf7f4;--white:#ffffff;--line:#e8dfdb;
+  --shadow-sm:0 2px 8px rgba(26,22,21,.05);
+  --shadow-md:0 8px 30px rgba(26,22,21,.08);
+  --shadow-lg:0 24px 70px rgba(26,22,21,.14);
+  --serif:'Playfair Display', Georgia, serif;
+  --sans:'Noto Sans Georgian', 'Helvetica Neue', Arial, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"]{
+  --ink:#f5efe9;--ink-soft:#d4ccc4;--muted:#9a8f8a;
+  --cream:#161210;--white:#211b18;--line:#3a2f2b;--rose-soft:#3a1f26;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.4);
+  --shadow-md:0 8px 30px rgba(0,0,0,.5);
+  --shadow-lg:0 24px 70px rgba(0,0,0,.6);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block;max-width:100%}
+input,select,textarea{font-family:inherit}
+::selection{background:var(--rose);color:#fff}
+.eyebrow{display:inline-block;font-size:.6875rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--rose)}
+
+.announcement{background:var(--ink);color:rgba(255,255,255,.85);text-align:center;padding:.7rem 1rem;font-size:.6875rem;letter-spacing:.18em;font-weight:500;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.announcement b{color:#f4a6b5;font-weight:600}
+.countdown{display:inline-flex;gap:.4rem;align-items:center;font-weight:700;color:#f4a6b5}
+.countdown span{background:rgba(244,166,181,.15);padding:.15rem .45rem;border-radius:.3rem;font-variant-numeric:tabular-nums;min-width:2rem;text-align:center}
+
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,244,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,background .4s}
+[data-theme="dark"] .site-header{background:rgba(22,18,16,.85)}
+.site-header.scrolled{border-bottom-color:var(--line);box-shadow:var(--shadow-sm)}
+.nav{max-width:1340px;margin:0 auto;padding:1.1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.brand-icon{width:2.4rem;height:2.4rem;display:grid;place-items:center;background:var(--rose);color:#fff;border-radius:50%;font-size:1.15rem;flex-shrink:0;transition:transform .4s var(--ease-out)}
+.brand:hover .brand-icon{transform:rotate(-15deg) scale(1.05)}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text small{font-family:var(--sans);font-size:.5625rem;letter-spacing:.32em;color:var(--muted);font-weight:600;margin-top:.15rem}
+.nav-links{display:flex;align-items:center;gap:1.5rem;font-size:.8125rem;font-weight:500}
+.nav-links a:not(.btn-primary):not(.nav-icon){position:relative;padding:.25rem 0;color:var(--ink-soft)}
+.nav-links a:not(.btn-primary):not(.nav-icon)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--rose);transition:width .35s var(--ease)}
+.nav-links a:not(.btn-primary):not(.nav-icon):hover::after{width:100%}
+.nav-icon{position:relative;width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:50%;transition:background .25s}
+.nav-icon:hover{background:var(--rose-soft)}
+.nav-icon svg{width:20px;height:20px;color:var(--ink)}
+.nav-badge{position:absolute;top:-2px;right:-2px;background:var(--rose);color:#fff;font-size:.625rem;font-weight:700;min-width:1.15rem;height:1.15rem;border-radius:999px;display:grid;place-items:center;padding:0 .25rem;transform:scale(0);transition:transform .3s var(--ease-out)}
+.nav-badge.show{transform:scale(1)}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--rose);color:#fff;padding:.8rem 1.6rem;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.04em;transition:background .25s,transform .25s,box-shadow .25s}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(184,29,58,.3)}
+
+.hero{position:relative;background:var(--cream);overflow:hidden}
+.hero-inner{max-width:1340px;margin:0 auto;padding:0 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;min-height:calc(100vh - 140px)}
+.hero-copy{padding:4rem 0;max-width:540px}
+.hero-title{font-family:var(--serif);font-size:clamp(2.75rem,5.5vw,4.75rem);line-height:.98;letter-spacing:-.03em;font-weight:600;color:var(--ink);margin:1.5rem 0 1.75rem}
+.hero-title em{color:var(--rose);font-style:italic;font-weight:400}
+.hero-text{color:var(--ink-soft);font-size:1rem;line-height:1.8;max-width:28rem;margin-bottom:2.25rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);color:var(--ink);transition:background .25s,color .25s}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.hero-meta{display:flex;align-items:center;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.hero-stat{display:flex;flex-direction:column}
+.hero-stat b{font-family:var(--serif);font-size:1.75rem;font-weight:700;color:var(--rose);line-height:1}
+.hero-stat span{font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.4rem;font-weight:600}
+.hero-visual{position:relative;height:calc(100vh - 180px);min-height:520px;max-height:760px;border-radius:1.5rem;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,10,11,.55) 100%)}
+.hero-caption{position:absolute;left:1.5rem;bottom:1.5rem;z-index:2;color:#fff;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+.hero-caption small{display:block;font-family:var(--sans);font-style:normal;font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:.35rem}
+.hero-float{position:absolute;right:-1.5rem;top:3rem;z-index:3;background:var(--white);padding:1rem 1.35rem;border-radius:1rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.75rem;animation:floatY 4s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-float-icon{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.hero-float-text{font-size:.75rem;font-weight:600;line-height:1.3}
+.hero-float-text small{display:block;font-weight:400;color:var(--muted);font-size:.6875rem;margin-top:.15rem}
+
+.trust-strip{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-inner{max-width:1340px;margin:0 auto;padding:1.75rem 2.5rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.85rem;font-size:.8125rem;color:var(--ink-soft);font-weight:500}
+.trust-item svg{flex-shrink:0;color:var(--rose)}
+
+.section{max-width:1340px;margin:0 auto;padding:6rem 2.5rem}
+.section-head{margin-bottom:3rem}
+.section-head.center{text-align:center;max-width:680px;margin-left:auto;margin-right:auto}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin-top:.75rem;color:var(--ink)}
+.section-sub{color:var(--muted);font-size:.9375rem;line-height:1.8;margin-top:1.25rem}
+
+.catalog-toolbar{position:sticky;top:80px;z-index:10;background:rgba(250,247,244,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-bottom:2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+[data-theme="dark"] .catalog-toolbar{background:rgba(22,18,16,.92)}
+.toolbar-row{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.toolbar-row:last-child{margin-bottom:0}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-btn{padding:.55rem 1.1rem;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--ink-soft);border:1px solid var(--line);background:var(--white);transition:all .25s}
+.filter-btn:hover{border-color:var(--rose);color:var(--rose)}
+.filter-btn.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.search-wrap{position:relative;min-width:240px}
+.search-wrap svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search{width:100%;padding:.65rem 1rem .65rem 2.65rem;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:.8125rem;color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s}
+.search:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(184,29,58,.1)}
+.search::placeholder{color:var(--muted)}
+.toolbar-right{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.sort-select{padding:.6rem 2rem .6rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:.75rem;font-weight:600;color:var(--ink);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a7f80' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+.price-filter{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted);font-weight:600}
+.price-filter input[type="range"]{width:120px;accent-color:var(--rose)}
+.price-val{color:var(--rose);font-weight:700;min-width:3rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.75rem}
+.card{background:var(--white);border-radius:1.25rem;overflow:hidden;border:1px solid var(--line);transition:transform .4s,box-shadow .4s;display:flex;flex-direction:column;opacity:0;transform:translateY(20px);animation:cardIn .6s var(--ease-out) forwards;position:relative}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-image{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--rose-soft);cursor:zoom-in}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .card-image img{transform:scale(1.07)}
+.card-badge{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);padding:.35rem .75rem;border-radius:999px;font-size:.625rem;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.card-price{position:absolute;bottom:1rem;right:1rem;background:var(--rose);color:#fff;padding:.45rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700}
+.card-wish{position:absolute;top:1rem;right:1rem;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--ink);transition:all .25s;z-index:2}
+.card-wish:hover{background:var(--rose);color:#fff;transform:scale(1.1)}
+.card-wish.active{background:var(--rose);color:#fff}
+.card-wish svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.card-wish.active svg{fill:currentColor}
+.card-body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--rose);margin-bottom:.5rem}
+.card-title{font-family:var(--serif);font-size:1.4rem;font-weight:600;line-height:1.15;color:var(--ink);margin-bottom:.2rem}
+.card-variety{font-size:.8125rem;color:var(--muted);margin-bottom:.5rem}
+.card-rating{display:flex;align-items:center;gap:.35rem;font-size:.75rem;color:var(--muted);margin-bottom:.75rem}
+.card-rating .stars{color:#f5a623;letter-spacing:1px}
+.card-rating b{color:var(--ink);font-weight:700}
+.card-desc{font-size:.8125rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1.25rem;flex:1}
+.qty-label{font-size:.6875rem;font-weight:700;letter-spacing:.06em;color:var(--ink);margin-bottom:.5rem;display:block}
+.qty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:1.25rem}
+.qty-btn{border:1px solid var(--line);border-radius:.65rem;padding:.6rem .25rem;background:var(--white);font-size:.6875rem;font-weight:600;color:var(--ink);transition:all .2s;text-align:center}
+.qty-btn:hover{border-color:var(--rose);background:var(--rose-soft)}
+.qty-btn.active{background:var(--rose-soft);border-color:var(--rose);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.qty-btn small{display:block;font-size:.625rem;color:var(--muted);margin-top:.15rem;font-weight:500}
+.qty-btn.active small{color:var(--rose)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:1rem;border-top:1px solid var(--line)}
+.card-total{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--ink)}
+.card-order{background:var(--ink);color:var(--cream);padding:.65rem 1.15rem;border-radius:999px;font-size:.6875rem;font-weight:600;letter-spacing:.04em;transition:background .25s,transform .25s}
+.card-order:hover{background:var(--rose);color:#fff;transform:translateY(-1px)}
+.empty{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--muted);font-size:.9375rem}
+
+.process{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.process-inner{max-width:1340px;margin:0 auto;padding:5rem 2.5rem}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.step{position:relative;padding:2rem 1.75rem;background:var(--cream);border-radius:1.25rem;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.step-num{font-family:var(--serif);font-size:2.5rem;font-weight:700;color:var(--rose);line-height:1;margin-bottom:1rem;opacity:.4}
+.step h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;margin-bottom:.6rem;color:var(--ink)}
+.step p{font-size:.875rem;color:var(--ink-soft);line-height:1.7}
+
+.quote-band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+[data-theme="dark"] .quote-band{background:#0a0808}
+.quote-band::before{content:"ROSE";position:absolute;right:-2rem;bottom:-6rem;font-family:var(--serif);font-size:24rem;font-weight:700;color:rgba(255,255,255,.035);line-height:1;pointer-events:none}
+.quote-inner{max-width:1340px;margin:0 auto;padding:6rem 2.5rem;position:relative;z-index:1}
+.quote-band .eyebrow{color:#f4a6b5}
+.quote-title{font-family:var(--serif);font-size:clamp(2.25rem,5vw,4rem);line-height:1.02;letter-spacing:-.02em;font-weight:600;max-width:720px;margin:1.25rem 0 1.75rem}
+.quote-title span{color:#f4a6b5;font-style:italic;font-weight:400}
+.quote-link{display:inline-flex;align-items:center;gap:.75rem;color:#fff;border-bottom:1px solid rgba(244,166,181,.5);padding-bottom:.5rem;font-size:.8125rem;font-weight:600;transition:gap .3s,border-color .3s}
+.quote-link:hover{gap:1.25rem;border-color:#f4a6b5}
+.quote-link span{color:#f4a6b5;font-size:1.1rem}
+
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-visual::before{content:"";position:absolute;right:-1rem;bottom:-1rem;width:72%;height:72%;background:var(--rose);border-radius:1.25rem;z-index:0}
+.about-img{position:relative;z-index:1;width:100%;height:540px;object-fit:cover;border-radius:1.25rem;filter:saturate(.85);box-shadow:var(--shadow-md)}
+.about-note{position:absolute;z-index:2;left:-1rem;bottom:2.5rem;background:var(--white);padding:.9rem 1.35rem;border-radius:.75rem;box-shadow:var(--shadow-md);font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--rose)}
+.about-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:1rem 0 1.5rem}
+.about-title em{color:var(--rose);font-style:italic;font-weight:400}
+.about-text{color:var(--ink-soft);font-size:.9375rem;line-height:1.9;max-width:32rem;margin-bottom:2rem}
+.about-facts{display:flex;gap:2.5rem;margin-bottom:2rem}
+.fact{display:flex;flex-direction:column;gap:.25rem}
+.fact-num{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--rose);line-height:1}
+.fact-label{font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.faq{background:var(--cream)}
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:1rem;overflow:hidden;transition:box-shadow .25s}
+.faq-item.open{box-shadow:var(--shadow-md)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 1.5rem;text-align:left;font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--ink)}
+.faq-icon{width:1.75rem;height:1.75rem;border-radius:50%;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;font-size:1rem;flex-shrink:0;transition:transform .3s,background .25s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--rose);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.faq-a p{padding:0 1.5rem 1.25rem;color:var(--ink-soft);font-size:.875rem;line-height:1.75}
+
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;max-width:1100px;margin:0 auto}
+.contact-card{background:var(--white);border-radius:1.25rem;padding:2.5rem;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.contact-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.contact-num{font-size:.625rem;letter-spacing:.22em;color:var(--rose);font-weight:700;margin-bottom:1.25rem}
+.contact-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:1.5rem;color:var(--ink)}
+.contact-line{margin-bottom:1.5rem}
+.contact-line strong{display:block;font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.4rem}
+.contact-line a,.contact-line span{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ink);transition:color .25s}
+.contact-line a:hover{color:var(--rose)}
+.contact-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--cream);padding:.75rem 1.5rem;border-radius:999px;font-size:.75rem;font-weight:600;transition:background .25s,transform .25s}
+.contact-btn:hover{background:var(--rose);color:#fff;transform:translateY(-1px)}
+.qr-box{text-align:center;margin-top:auto}
+.qr-box img{width:120px;height:120px;margin:0 auto 1rem;border-radius:.5rem;background:#fff;padding:.5rem}
+.qr-box p{font-size:.6875rem;color:var(--muted);letter-spacing:.05em}
+
+.footer{background:var(--ink);color:rgba(255,255,255,.6);padding:2.5rem;text-align:center;font-size:.75rem;letter-spacing:.06em}
+.footer strong{color:#fff;font-weight:600}
+.footer-sub{margin-top:.5rem;font-size:.6875rem;opacity:.6}
+
+.overlay{position:fixed;inset:0;background:rgba(10,8,8,.5);backdrop-filter:blur(4px);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.cart-panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--white);z-index:95;transform:translateX(100%);transition:transform .4s var(--ease-out);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.5rem;border-bottom:1px solid var(--line)}
+.cart-head h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--ink)}
+.cart-close{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:var(--ink);transition:background .25s}
+.cart-close:hover{background:var(--rose-soft)}
+.cart-body{flex:1;overflow-y:auto;padding:1.5rem}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.cart-empty svg{width:64px;height:64px;margin:0 auto 1rem;color:var(--line)}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:.6rem;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.15rem}
+.cart-item-info small{font-size:.6875rem;color:var(--muted);display:block;margin-bottom:.35rem}
+.cart-item-price{font-weight:700;color:var(--rose);font-size:.875rem;font-family:var(--serif)}
+.cart-item-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.cart-item-qty button{width:1.75rem;height:1.75rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink);transition:all .2s}
+.cart-item-qty button:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.cart-item-qty span{font-size:.8125rem;font-weight:700;min-width:1.5rem;text-align:center}
+.cart-item-remove{color:var(--muted);font-size:.6875rem;text-decoration:underline;margin-left:auto;align-self:flex-start}
+.cart-item-remove:hover{color:var(--rose)}
+.cart-foot{padding:1.5rem;border-top:1px solid var(--line);background:var(--cream)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cart-total-row span{font-size:.8125rem;color:var(--muted)}
+.cart-total-row b{font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+.cart-checkout{width:100%;background:var(--rose);color:#fff;padding:1rem;border-radius:999px;font-size:.875rem;font-weight:700;transition:background .25s}
+.cart-checkout:hover{background:var(--rose-dark)}
+.cart-checkout:disabled{opacity:.4;cursor:not-allowed}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto}
+.modal.open{display:flex}
+.modal-box{background:var(--white);border-radius:1.5rem;max-width:560px;width:100%;padding:2.5rem;position:relative;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:var(--ink);transition:background .25s}
+.modal-close:hover{background:var(--rose-soft)}
+.modal-box h2{font-family:var(--serif);font-size:1.75rem;font-weight:600;margin-bottom:.5rem;color:var(--ink)}
+.modal-box p.modal-sub{font-size:.875rem;color:var(--muted);margin-bottom:1.75rem}
+.form-group{margin-bottom:1.15rem}
+.form-group label{display:block;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.4rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.8rem 1rem;border-radius:.75rem;border:1px solid var(--line);background:var(--cream);font-size:.875rem;color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(184,29,58,.1)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{width:100%;background:var(--rose);color:#fff;padding:1rem;border-radius:999px;font-size:.875rem;font-weight:700;margin-top:.5rem;transition:background .25s}
+.form-submit:hover{background:var(--rose-dark)}
+.checkout-summary{background:var(--cream);border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:.8125rem}
+.checkout-summary-row{display:flex;justify-content:space-between;padding:.3rem 0;color:var(--ink-soft)}
+.checkout-summary-row.total{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.75rem;font-weight:700;color:var(--ink);font-family:var(--serif);font-size:1.1rem}
+
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;display:flex;flex-direction:column;gap:.6rem}
+.toast{background:var(--ink);color:var(--cream);padding:.9rem 1.25rem;border-radius:.75rem;font-size:.8125rem;font-weight:600;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.75rem;transform:translateX(120%);transition:transform .4s var(--ease-out);max-width:320px}
+.toast.show{transform:translateX(0)}
+.toast.success{border-left:3px solid #4ade80}
+.toast.error{border-left:3px solid var(--rose)}
+
+.lightbox{position:fixed;inset:0;background:rgba(10,8,8,.94);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:2rem;z-index:150}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92%;max-height:88vh;object-fit:contain;border-radius:.5rem;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;display:grid;place-items:center;transition:background .25s,transform .25s}
+.lightbox-close:hover{background:rgba(255,255,255,.25);transform:rotate(90deg)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;min-height:auto;padding:0 2rem}
+  .hero-copy{padding:3rem 0 0;max-width:100%}
+  .hero-visual{height:70vh;min-height:480px;max-height:none;margin-bottom:3rem}
+  .hero-float{right:1rem;top:1.5rem}
+  .about-grid{grid-template-columns:1fr;gap:3.5rem}
+  .about-img{height:440px}
+  .process-grid{grid-template-columns:1fr;gap:1rem}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .nav{padding:1rem 1.5rem}
+  .nav-links{gap:1rem}
+  .nav-links a:not(.btn-primary):not(.nav-icon){display:none}
+  .section{padding:4.5rem 1.5rem}
+  .trust-inner{padding:1.5rem}
+  .quote-inner{padding:4.5rem 1.5rem}
+  .process-inner{padding:3.5rem 1.5rem}
+}
+@media(max-width:640px){
+  .announcement{font-size:.625rem;letter-spacing:.08em;padding:.6rem .5rem}
+  .countdown{font-size:.625rem}
+  .brand{font-size:1.15rem}
+  .brand-icon{width:2rem;height:2rem;font-size:.95rem}
+  .hero-inner{padding:0 1.25rem}
+  .hero-title{font-size:clamp(2.5rem,11vw,3.5rem)}
+  .hero-visual{height:60vh;min-height:400px}
+  .hero-meta{gap:1.5rem;margin-top:2rem;padding-top:1.5rem}
+  .hero-stat b{font-size:1.4rem}
+  .grid{grid-template-columns:1fr;gap:1.25rem}
+  .catalog-toolbar{top:70px}
+  .search-wrap{min-width:0;width:100%}
+  .toolbar-right{width:100%}
+  .sort-select{flex:1}
+  .price-filter{width:100%;justify-content:space-between}
+  .price-filter input[type="range"]{flex:1}
+  .filters{gap:.4rem}
+  .filter-btn{padding:.45rem .85rem;font-size:.6875rem}
+  .about-img{height:340px}
+  .contact-card{padding:1.75rem}
+  .quote-band::before{font-size:14rem}
+  .section{padding:3.5rem 1.25rem}
+  .form-row{grid-template-columns:1fr}
+  .modal-box{padding:1.75rem}
+  .toast-container{left:1rem;right:1rem;bottom:1rem}
+  .toast{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav">
+    <a class="brand" href="#home"><span class="brand-icon">✿</span><span class="brand-text">ვარდის სახლი<small>ROSE HOUSE</small></span></a>
+    <div class="nav-links">
+      <a href="#catalog" data-i18n="nav_catalog">კატალოგი</a>
+      <a href="#about" data-i18n="nav_about">ჩვენ შესახებ</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#contact" data-i18n="nav_contact">კონტაქტი</a>
+      <button class="nav-icon" id="themeToggle" aria-label="თემა" title="თემა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="nav-icon" id="langToggle" aria-label="Language" title="Language" style="font-size:.6875rem;font-weight:700;letter-spacing:.05em">KA</button>
+      <button class="nav-icon" id="wishBtn" aria-label="რჩეულები" title="რჩეულები"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="nav-badge" id="wishBadge">0</span></button>
+      <button class="nav-icon" id="cartBtn" aria-label="კალათა" title="კალათა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nav-badge" id="cartBadge">0</span></button>
+      <a class="btn-primary" href="#catalog" data-i18n="nav_cta">შეარჩიე ვარდები ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero_eyebrow">Rose House · Floral Boutique</span>
+      <h1 class="hero-title" data-i18n="hero_title">ვარდები,<br><em>რომლებიც</em><br>გრძნობებს ამბობენ.</h1>
+      <p class="hero-text" data-i18n="hero_text">იპოვე შენი ფერი, შეარჩიე რაოდენობა და გაახარე საყვარელი ადამიანი. შენი რჩეული ვარდები ერთ სივრცეში — მარტივად და სწრაფად.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#catalog" data-i18n="hero_btn1">ვარდების ნახვა</a>
+        <a class="btn-ghost" href="#contact" data-i18n="hero_btn2">კონტაქტი</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-stat"><b>15+</b><span data-i18n="stat_species">სახეობა</span></div>
+        <div class="hero-stat"><b>2 ₾</b><span data-i18n="stat_from">დან / ღერო</span></div>
+        <div class="hero-stat"><b>24სთ</b><span data-i18n="stat_delivery">მიწოდება</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://d39l2hkdp2esp1.cloudfront.net/img/photo/163841/163841_00_2x.jpg?20190122225810" alt="წითელი ვარდები" fetchpriority="high">
+      <div class="hero-caption"><small>Signature bouquet</small>A little beauty, every day.</div>
+      <div class="hero-float"><div class="hero-float-icon">✿</div><div class="hero-float-text" data-i18n="hero_float">ახალი ვარდები<small>ყოველ დღე</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="trust1">მხოლოდ ვარდები — შერჩეული ხარისხი</span></div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="trust2">მარტივი შეკვეთა WhatsApp-ით</span></div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="trust3">სწრაფი მიწოდება თბილისში</span></div>
+  </div>
+</div>
+
+<section class="section" id="catalog">
+  <div class="section-head center reveal">
+    <span class="eyebrow" data-i18n="cat_eyebrow">The Rose Edit</span>
+    <h2 class="section-title" data-i18n="cat_title">აირჩიე შენთვის სასურველი ვარდები</h2>
+    <p class="section-sub" data-i18n="cat_sub">დაათვალიერე ჩვენი ვარდების არჩევანი. თითოეული ღეროს ფასი პირდაპირ ჩანს, რაოდენობის არჩევისას კი ჯამური თანხა ავტომატურად გამოითვლება.</p>
+  </div>
+  <div class="catalog-toolbar">
+    <div class="toolbar-row">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="f_all">ყველა</button>
+        <button class="filter-btn" data-filter="ქართული">ქართული</button>
+        <button class="filter-btn" data-filter="სომხური">სომხური</button>
+        <button class="filter-btn" data-filter="ჰოლანდიური">ჰოლანდიური</button>
+        <button class="filter-btn" data-filter="სპრეი">სპრეი</button>
+      </div>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="search" id="search" type="search" placeholder="მოძებნე ვარდი..." data-i18n="search_ph">
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <div class="price-filter">
+        <span data-i18n="price_label">ფასი:</span>
+        <input type="range" id="priceRange" min="1" max="10" value="10" step="1">
+        <span class="price-val" id="priceVal">10 ₾</span>
+      </div>
+      <div class="toolbar-right">
+        <select class="sort-select" id="sortSelect">
+          <option value="default" data-i18n="sort_default">სორტირება: ნაგულისხმევი</option>
+          <option value="price-asc" data-i18n="sort_pa">ფასი ↑</option>
+          <option value="price-desc" data-i18n="sort_pd">ფასი ↓</option>
+          <option value="rating" data-i18n="sort_r">რეიტინგი</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="grid" id="catalogGrid"></div>
+</section>
+
+<section class="process">
+  <div class="process-inner">
+    <div class="section-head center reveal"><span class="eyebrow" data-i18n="proc_eyebrow">How it works</span><h2 class="section-title" data-i18n="proc_title">შეკვეთა სამ ნაბიჯში</h2></div>
+    <div class="process-grid">
+      <div class="step reveal"><div class="step-num">01</div><h3 data-i18n="proc1_t">აირჩიე ვარდი</h3><p data-i18n="proc1_d">დაათვალიერე კატალოგი, გაფილტრე სახეობის მიხედვით და იპოვე შენი რჩეული ვარდი.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><h3 data-i18n="proc2_t">აირჩიე რაოდენობა</h3><p data-i18n="proc2_d">აირჩიე სასურველი რაოდენობა — ფასი ავტომატურად გამოითვლება.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><h3 data-i18n="proc3_t">შეუკვეთე</h3><p data-i18n="proc3_d">დააჭირე „კალათაში დამატებას“ და შეკვეთა გააგზავნე WhatsApp-ით.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <div class="quote-inner">
+    <span class="eyebrow">Rose House · Flower Moments</span>
+    <h2 class="quote-title" data-i18n="quote">ყველა გრძნობას<br><span>თავისი ვარდი აქვს.</span></h2>
+    <a class="quote-link" href="#catalog" data-i18n="quote_link">შეარჩიე შენი ვარდები <span>↗</span></a>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1100&q=85" alt="წითელი ვარდები" loading="lazy">
+      <span class="about-note">A rose for every feeling</span>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow" data-i18n="about_eyebrow">ჩვენ შესახებ</span>
+      <h2 class="about-title" data-i18n="about_title">ვარდები, რომლებიც<br><em>დღეს ალამაზებენ.</em></h2>
+      <p class="about-text" data-i18n="about_text">„ვარდის სახლში“ მხოლოდ ვარდებს შეხვდები — სხვადასხვა ფერის, ფორმისა და ხასიათის. შეარჩიე სასურველი სახეობა და რაოდენობა, ნახე შეკვეთის სრული ღირებულება და გამოგვიგზავნე შეკვეთა მარტივად.</p>
+      <div class="about-facts">
+        <div class="fact"><span class="fact-num">01</span><span class="fact-label" data-i18n="fact1">მხოლოდ ვარდები</span></div>
+        <div class="fact"><span class="fact-num">02</span><span class="fact-label" data-i18n="fact2">მარტივი შეკვეთა</span></div>
+        <div class="fact"><span class="fact-num">03</span><span class="fact-label" data-i18n="fact3">სწრაფი მიწოდება</span></div>
+      </div>
+      <a class="btn-primary" href="#catalog" data-i18n="about_btn">კატალოგის ნახვა ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="section-head center reveal"><span class="eyebrow" data-i18n="faq_eyebrow">FAQ</span><h2 class="section-title" data-i18n="faq_title">ხშირად დასმული კითხვები</h2></div>
+  <div class="faq-list reveal" id="faqList"></div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-head center reveal"><span class="eyebrow" data-i18n="contact_eyebrow">მოდი, დაგვიკავშირდი</span><h2 class="section-title" data-i18n="contact_title">ვარდის სახლი გელოდება</h2></div>
+  <div class="contact-grid">
+    <div class="contact-card reveal"><span class="contact-num">01 / CONTACT</span><h3 data-i18n="contact_p">დაგვიკავშირდი</h3><div class="contact-line"><strong data-i18n="phone">ტელეფონი</strong><a id="phoneLink" href="tel:+995598868606">598 86 86 06</a></div><a class="contact-btn" href="tel:+995598868606" data-i18n="call">დარეკვა ↗</a></div>
+    <div class="contact-card reveal"><span class="contact-num">02 / LOCATION</span><h3 data-i18n="contact_a">მოგვინახულე</h3><div class="contact-line"><strong data-i18n="address">მისამართი</strong><span id="addressText">თბილისი, ეკა ბეჟანიშვილის 23</span></div><a class="contact-btn" id="mapButton" href="#" target="_blank" rel="noopener" data-i18n="map">რუკაზე გადასვლა ↗</a></div>
+    <div class="contact-card reveal"><span class="contact-num">03 / QR</span><h3 data-i18n="qr_t">სწრაფი წვდომა</h3><div class="qr-box"><img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://example.com" alt="QR კოდი"><p data-i18n="qr_p">დაასკანერე მობილურით</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">© <span id="year"></span> <strong>ვარდის სახლი</strong> · <span data-i18n="rights">ყველა უფლება დაცულია</span><div class="footer-sub">Made with ♥ for every special moment</div></footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-label="კალათა">
+  <div class="cart-head"><h3 data-i18n="cart_title">კალათა</h3><button class="cart-close" id="cartClose" aria-label="დახურვა">×</button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span data-i18n="cart_total">სულ:</span><b id="cartTotal">0 ₾</b></div>
+    <button class="cart-checkout" id="cartCheckout" disabled data-i18n="cart_checkout">შეკვეთის გაფორმება</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <h2 data-i18n="co_title">შეკვეთის გაფორმება</h2>
+    <p class="modal-sub" data-i18n="co_sub">შეავსე ფორმა და შეკვეთა გაიგზავნება WhatsApp-ით.</p>
+    <div class="checkout-summary" id="checkoutSummary"></div>
+    <form id="checkoutForm">
+      <div class="form-group"><label data-i18n="f_name">სახელი *</label><input type="text" name="name" required></div>
+      <div class="form-group"><label data-i18n="f_phone">ტელეფონი *</label><input type="tel" name="phone" required placeholder="5XX XX XX XX"></div>
+      <div class="form-group"><label data-i18n="f_address">მისამართი *</label><input type="text" name="address" required></div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="f_date">მიწოდების თარიღი</label><input type="date" name="date"></div>
+        <div class="form-group"><label data-i18n="f_time">დრო</label><select name="time"><option>10:00-12:00</option><option>12:00-14:00</option><option>14:00-16:00</option><option>16:00-18:00</option><option>18:00-20:00</option></select></div>
+      </div>
+      <div class="form-group"><label data-i18n="f_note">ბარათის ტექსტი / კომენტარი</label><textarea name="note" rows="2"></textarea></div>
+      <button type="submit" class="form-submit" data-i18n="co_submit">შეკვეთის გაგზავნა WhatsApp-ით ↗</button>
+    </form>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><button class="lightbox-close" id="closeLightbox">×</button><img id="lightboxImage" src="" alt=""></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ============================================================
+   BUSINESS DATA — შეცვალე რეალური მონაცემებით
+   ============================================================ */
+const BUSINESS = {
+  phoneDisplay: "598 86 86 06",
+  phone: "995598868606",
+  address: "თბილისი, ეკა ბეჟანიშვილის 23",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("თბილისი, ეკა ბეჟანიშვილის 23"),
+  siteUrl: "https://example.com"
+};
+
+/* ============================================================
+   PRODUCTS — შეცვალე ფასები/სურათები/აღწერები
+   ============================================================ */
+const products = [
+  {id:"black-magic",category:"ქართული",title:"ქართული ვარდი",variety:"Black Magic",price:2,rating:4.5,description:"ქართული ვარდი — სეზონური არჩევანი, მდიდარი წითელი ფერით.",image:"https://images.unsplash.com/photo-1559563362-c667ba5f5480?auto=format&fit=crop&w=1000&q=85"},
+  {id:"red-naomi",category:"სომხური",title:"სომხური ვარდი",variety:"Red Naomi",price:3,rating:5,description:"დიდი, ხავერდოვანი ყვავილითა და მდიდრული ფორმით.",image:"https://images.unsplash.com/photo-1520763185298-1b434c919b8?auto=format&fit=crop&w=1000&q=85"},
+  {id:"jumelia",category:"სომხური",title:"სომხური ვარდი",variety:"ჯუმელია",price:4,rating:4.7,description:"ნაზი ტონალობის, გამორჩეული და რომანტიკული ვარდი.",image:"https://images.unsplash.com/photo-1562690868-60eckte?auto=format&fit=crop&w=1000&q=85"},
+  {id:"spray-pink",category:"სპრეი",title:"სპრეი ვარდი",variety:"ვარდისფერი",price:5,rating:4.8,description:"ერთ ღეროზე რამდენიმე პატარა ყვავილი — დახვეწილი იერი.",image:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=85"},
+  {id:"spray-white",category:"სპრეი",title:"სპრეი ვარდი",variety:"თეთრი",price:5,rating:4.6,description:"თეთრი სპრეი ვარდები დახვეწილი და რომანტიკული იერისთვის.",image:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=85"},
+  {id:"explorer",category:"ჰოლანდიური",title:"ჰოლანდიური ვარდი",variety:"Explorer",price:4,rating:4.9,description:"მდიდარი წითელი ფერის, ეფექტური და გამძლე ვარდი.",image:"https://images.unsplash.com/photo-1559563362-c667ba5f5480?auto=format&fit=crop&w=1000&q=85"}
+];
+
+/* ============================================================
+   FAQ DATA
+   ============================================================ */
+const FAQ = [
+  {q:"როგორ შევუკვეთო ვარდები?",a:"აირჩიე ვარდი, აირჩიე რაოდენობა და დააჭირე „კალათაში დამატებას“. შემდეგ გახსენი კალათა, შეავსე შეკვეთის ფორმა და გაგზავნე WhatsApp-ით ან დარეკეთ ნომერზე, სამუშაო საათებში 598 86 86 06"},
+  {q:"რამდენ ხანში მოხდება მიწოდება?",a:"მიწოდება ხდება იმავე დღეს. შეკვეთის გამზადების დრო დამოკიდებულია თაიგულის რაოდენობასა და აწყობის სირთულეზე."},
+  {q:"არის მიწოდება უფასო?",a:"დიახ, 50 ₾-ზე ზემოთ შეკვეთაზე მიწოდება თბილისის ფარგლებში უფასოა."},
+  {q:"შემიძლია ბარათის ტექსტის დამატება?",a:"რა თქმა უნდა! შეკვეთის ფორმაში არის ველი „ბარათის ტექსტი“ — ჩაწერე მისალოცი ტექსტი და ჩვენ დავამატებთ ბარათს."},
+  {q:"როგორ გადავიხადო?",a:"გადახდა შესაძლებელია ნაღდი ფულით მიწოდებისას ან ბარათით ონლაინ (TBC Pay / BOG iPay)."}
+];
+
+/* ============================================================
+   TRANSLATIONS (KA / EN)
+   ============================================================ */
+const I18N = {
+  ka: {
+    nav_catalog:"კატალოგი",nav_about:"ჩვენ შესახებ",nav_faq:"FAQ",nav_contact:"კონტაქტი",nav_cta:"შეარჩიე ვარდები ↗",
+    hero_eyebrow:"Rose House · Floral Boutique",hero_title:"<em>ვარდები</em><br>გრძნობებს აქცევენ <br> მოგონებად",
+    hero_text:"იპოვე შენი ფერი, შეარჩიე რაოდენობა და გაახარე საყვარელი ადამიანი. შენი რჩეული ვარდები ერთ სივრცეში — მარტივად და სწრაფად.",
+    hero_btn1:"ვარდების ნახვა",hero_btn2:"კონტაქტი",stat_species:"სახეობა",stat_from:"დან / ღერო",stat_delivery:"მიწოდება",
+    hero_float:"ახალი ვარდები<small>ყოველ დღე</small>",trust1:"ვარდის სახლი — ყოველ დღე ახალი ვარდი",trust2:"შესაკვეთად მოგვწერეთ WhatsApp-ზე",trust3:"სწრაფი მიწოდება Bolt / Yandex Delievery",
+    cat_eyebrow:"The Rose Edit",cat_title:"აირჩიე შენთვის სასურველი ვარდები",cat_sub:"დაათვალიერე ჩვენი ვარდების არჩევანი. თითოეული ღეროს ფასი პირდაპირ ჩანს, რაოდენობის არჩევისას კი ჯამური თანხა ავტომატურად გამოითვლება.",
+    f_all:"ყველა",search_ph:"მოძებნე ვარდი...",price_label:"ფასი:",sort_default:"სორტირება: ნაგულისხმევი",sort_pa:"ფასი ↑",sort_pd:"ფასი ↓",sort_r:"რეიტინგი",
+    proc_eyebrow:"How it works",proc_title:"შეკვეთა სამ ნაბიჯში",proc1_t:"აირჩიე ვარდი",proc1_d:"დაათვალიერე კატალოგი, გაფილტრე სახეობის მიხედვით და იპოვე შენი რჩეული ვარდი.",
+    proc2_t:"აირჩიე რაოდენობა",proc2_d:"აირჩიე სასურველი რაოდენობა — ფასი ავტომატურად გამოითვლება.",proc3_t:"შეუკვეთე",proc3_d:"დააჭირე „კალათაში დამატებას“ და შეკვეთა გააგზავნე WhatsApp-ით.",
+    quote:"ყველა გრძნობას<br><span>თავისი ვარდი აქვს.</span>",quote_link:"შეარჩიე შენი ვარდები <span>↗</span>",
+    about_eyebrow:"ჩვენ შესახებ",about_title:"ვარდები, რომლებიც<br><em>დღეს ალამაზებენ.</em>",
+    about_text:"„ვარდის სახლში“ მხოლოდ ვარდებს შეხვდები — სხვადასხვა ფერის, ფორმისა და ხასიათის. შეარჩიე სასურველი სახეობა და რაოდენობა, ნახე შეკვეთის სრული ღირებულება და გამოგვიგზავნე შეკვეთა მარტივად.",
+    fact1:"მხოლოდ ვარდები",fact2:"მარტივი შეკვეთა",fact3:"სწრაფი მიწოდება",about_btn:"კატალოგის ნახვა ↗",
+    faq_eyebrow:"FAQ",faq_title:"ხშირად დასმული კითხვები",
+    contact_eyebrow:"მოდი, დაგვიკავშირდი",contact_title:"ვარდის სახლი გელოდება",contact_p:"დაგვიკავშირდი",phone:"ტელეფონი",call:"დარეკვა ↗",
+    contact_a:"მოგვინახულე",address:"მისამართი",map:"რუკაზე გადასვლა ↗",qr_t:"სწრაფი წვდომა",qr_p:"დაასკანერე მობილურით",rights:"ყველა უფლება დაცულია",
+    cart_title:"კალათა",cart_total:"სულ:",cart_checkout:"შეკვეთის გაფორმება",
+    co_title:"შეკვეთის გაფორმება",co_sub:"შეავსე ფორმა და შეკვეთა გაიგზავნება WhatsApp-ით.",
+    f_name:"სახელი *",f_phone:"ტელეფონი *",f_address:"მისამართი *",f_date:"მიწოდების თარიღი",f_time:"დრო",f_note:"ბარათის ტექსტი / კომენტარი",
+    co_submit:"შეკვეთის გაგზავნა WhatsApp-ით ↗"
+  },
+  en: {
+    nav_catalog:"Catalog",nav_about:"About",nav_faq:"FAQ",nav_contact:"Contact",nav_cta:"Shop roses ↗",
+    hero_eyebrow:"Rose House · Floral Boutique",hero_title:"Roses,<br><em>that speak</em><br>of feelings.",
+    hero_text:"Find your color, choose the quantity and make someone happy. Your favorite roses in one place — simple and fast.",
+    hero_btn1:"View roses",hero_btn2:"Contact",stat_species:"Species",stat_from:"From / stem",stat_delivery:"Delivery",
+    hero_float:"Fresh roses<small>Every morning</small>",trust1:"Only roses — selected quality",trust2:"Easy WhatsApp ordering",trust3:"Fast delivery in Tbilisi",
+    cat_eyebrow:"The Rose Edit",cat_title:"Choose your favorite roses",cat_sub:"Browse our rose selection. Each stem's price is shown directly, and the total is calculated automatically when choosing quantity.",
+    f_all:"All",search_ph:"Search rose...",price_label:"Price:",sort_default:"Sort: default",sort_pa:"Price ↑",sort_pd:"Price ↓",sort_r:"Rating",
+    proc_eyebrow:"How it works",proc_title:"Order in three steps",proc1_t:"Choose a rose",proc1_d:"Browse the catalog, filter by species and find your favorite rose.",
+    proc2_t:"Choose quantity",proc2_d:"Choose your desired quantity — the price is calculated automatically.",proc3_t:"Order",proc3_d:"Click \"Add to cart\" and send your order via WhatsApp.",
+    quote:"Every feeling<br><span>has its own rose.</span>",quote_link:"Choose your roses <span>↗</span>",
+    about_eyebrow:"About us",about_title:"Roses that<br><em>beautify today.</em>",
+    about_text:"At \"Rose House\" you'll find only roses — of different colors, shapes and characters. Choose the species and quantity, see the total order value and send your order easily.",
+    fact1:"Only roses",fact2:"Easy ordering",fact3:"Fast delivery",about_btn:"View catalog ↗",
+    faq_eyebrow:"FAQ",faq_title:"Frequently asked questions",
+    contact_eyebrow:"Come, contact us",contact_title:"Rose House awaits you",contact_p:"Contact us",phone:"Phone",call:"Call ↗",
+    contact_a:"Visit us",address:"Address",map:"Open in maps ↗",qr_t:"Quick access",qr_p:"Scan with your phone",rights:"All rights reserved",
+    cart_title:"Cart",cart_total:"Total:",cart_checkout:"Checkout",
+    co_title:"Checkout",co_sub:"Fill the form and the order will be sent via WhatsApp.",
+    f_name:"Name *",f_phone:"Phone *",f_address:"Address *",f_date:"Delivery date",f_time:"Time",f_note:"Card text / comment",
+    co_submit:"Send order via WhatsApp ↗"
+  }
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  activeFilter: "all",
+  searchQuery: "",
+  maxPrice: 10,
+  sort: "default",
+  selectedQty: {},
+  cart: [],
+  wishlist: [],
+  lang: "ka",
+  theme: "light"
+};
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch { return fallback; }
+  },
+  set(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function getQuantities(p) { return p.category === "სპრეი" ? [10, 20, 30] : [25, 50, 100]; }
+function money(v) { return new Intl.NumberFormat("ka-GE", { maximumFractionDigits: 0 }).format(v) + " ₾"; }
+function stars(rating) {
+  const full = Math.floor(rating);
+  const half = rating - full >= .5;
+  return "★".repeat(full) + (half ? "⯪" : "") + "☆".repeat(5 - full - (half ? 1 : 0));
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function toast(msg, type = "success") {
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.innerHTML = (type === "success" ? "✓ " : "✕ ") + msg;
+  document.getElementById("toastContainer").appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => el.remove(), 400);
+  }, 3000);
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(theme) {
+  state.theme = theme;
+  document.documentElement.setAttribute("data-theme", theme);
+  store.set("rose_theme", theme);
+}
+
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function applyLang(lang) {
+  state.lang = lang;
+  store.set("rose_lang", lang);
+  document.documentElement.setAttribute("lang", lang);
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) langBtn.textContent = lang === "ka" ? "KA" : "EN";
+  renderCatalog();
+  renderFAQ();
+}
+
+/* ============================================================
+   FAQ RENDER
+   ============================================================ */
+function renderFAQ() {
+  const list = document.getElementById("faqList");
+  list.innerHTML = FAQ.map((item, i) => `
+    <div class="faq-item" data-faq="${i}">
+      <button class="faq-q">
+        <span>${item.q}</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>${item.a}</p></div>
+    </div>
+  `).join("");
+  list.querySelectorAll(".faq-q").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      const ans = item.querySelector(".faq-a");
+      const isOpen = item.classList.contains("open");
+      list.querySelectorAll(".faq-item").forEach(x => {
+        x.classList.remove("open");
+        x.querySelector(".faq-a").style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        ans.style.maxHeight = ans.scrollHeight + "px";
+      }
+    });
+  });
+}
+
+/* ============================================================
+   CATALOG RENDER
+   ============================================================ */
+function renderCatalog() {
+  const grid = document.getElementById("catalogGrid");
+  let visible = products.filter(p => {
+    const matchesFilter = state.activeFilter === "all" || p.category === state.activeFilter;
+    const haystack = `${p.title} ${p.variety} ${p.category}`.toLowerCase();
+    const matchesSearch = haystack.includes(state.searchQuery.toLowerCase());
+    const matchesPrice = p.price <= state.maxPrice;
+    return matchesFilter && matchesSearch && matchesPrice;
+  });
+
+  if (state.sort === "price-asc") visible.sort((a, b) => a.price - b.price);
+  else if (state.sort === "price-desc") visible.sort((a, b) => b.price - a.price);
+  else if (state.sort === "rating") visible.sort((a, b) => b.rating - a.rating);
+
+  if (!visible.length) {
+    grid.innerHTML = '<div class="empty">ამ ძიებით ვარდი ვერ მოიძებნა. სცადე სხვა სიტყვა ან გაასუფთავე ფილტრი.</div>';
+    return;
+  }
+
+  grid.innerHTML = visible.map((p, i) => {
+    const q = state.selectedQty[p.id] || getQuantities(p)[0];
+    const total = q * p.price;
+    const isWish = state.wishlist.includes(p.id);
+    const qtyButtons = getQuantities(p).map(n =>
+      `<button class="qty-btn ${q === n ? "active" : ""}" data-quantity="${n}" data-id="${p.id}">${n} ტოტი<small>${money(n * p.price)}</small></button>`
+    ).join("");
+    return `<article class="card" style="animation-delay:${i * 60}ms">
+      <div class="card-image">
+        <img class="zoom-image" src="${p.image}" alt="${p.title} ${p.variety}" loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=80'">
+        <span class="card-badge">0${i + 1} / ROSE</span>
+        <span class="card-price">${money(p.price)} / ღერო</span>
+        <button class="card-wish ${isWish ? "active" : ""}" data-wish="${p.id}" aria-label="რჩეულები">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${p.category} ვარდი</span>
+        <h3 class="card-title">${p.title}</h3>
+        <div class="card-variety">${p.variety}</div>
+        <div class="card-rating"><span class="stars">${stars(p.rating)}</span><b>${p.rating}</b><span>(${Math.floor(p.rating * 12)} შეფასება)</span></div>
+        <p class="card-desc">${p.description}</p>
+        <span class="qty-label">აირჩიე რაოდენობა</span>
+        <div class="qty-grid">${qtyButtons}</div>
+        <div class="card-footer">
+          <div class="card-total">${money(total)}</div>
+          <button class="card-order" data-add="${p.id}" data-q="${q}">კალათაში ↗</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+/* ============================================================
+   CART
+   ============================================================ */
+function saveCart() { store.set("rose_cart", state.cart); }
+function saveWish() { store.set("rose_wish", state.wishlist); }
+
+function updateBadges() {
+  const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+  const cartBadge = document.getElementById("cartBadge");
+  cartBadge.textContent = cartCount;
+  cartBadge.classList.toggle("show", cartCount > 0);
+  const wishBadge = document.getElementById("wishBadge");
+  wishBadge.textContent = state.wishlist.length;
+  wishBadge.classList.toggle("show", state.wishlist.length > 0);
+}
+
+function addToCart(id, qty) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = state.cart.find(i => i.id === id && i.qty === qty);
+  if (existing) existing.count = (existing.count || 1) + 1;
+  else state.cart.push({ id, qty, count: 1 });
+  saveCart();
+  updateBadges();
+  renderCart();
+  toast(`დაემატა კალათაში: ${p.title} (${qty} ტოტი)`);
+}
+
+function removeFromCart(idx) {
+  state.cart.splice(idx, 1);
+  saveCart();
+  updateBadges();
+  renderCart();
+}
+
+function changeCartQty(idx, delta) {
+  const item = state.cart[idx];
+  if (!item) return;
+  item.count = Math.max(1, (item.count || 1) + delta);
+  saveCart();
+  renderCart();
+}
+
+function cartTotal() {
+  return state.cart.reduce((sum, item) => {
+    const p = products.find(x => x.id === item.id);
+    return sum + (p ? p.price * item.qty * (item.count || 1) : 0);
+  }, 0);
+}
+
+function renderCart() {
+  const body = document.getElementById("cartBody");
+  if (!state.cart.length) {
+    body.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>კალათა ცარიელია</p>
+    </div>`;
+  } else {
+    body.innerHTML = state.cart.map((item, idx) => {
+      const p = products.find(x => x.id === item.id);
+      if (!p) return "";
+      const count = item.count || 1;
+      return `<div class="cart-item">
+        <img src="${p.image}" alt="${p.title}">
+        <div class="cart-item-info">
+          <h4>${p.title}</h4>
+          <small>${p.variety} · ${item.qty} ტოტი</small>
+          <div class="cart-item-price">${money(p.price * item.qty * count)}</div>
+          <div class="cart-item-qty">
+            <button data-cart-dec="${idx}">−</button>
+            <span>${count}</span>
+            <button data-cart-inc="${idx}">+</button>
+            <button class="cart-item-remove" data-cart-rm="${idx}">წაშლა</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("cartTotal").textContent = money(cartTotal());
+  document.getElementById("cartCheckout").disabled = state.cart.length === 0;
+}
+
+/* ============================================================
+   WISHLIST
+   ============================================================ */
+function toggleWish(id) {
+  const idx = state.wishlist.indexOf(id);
+  if (idx >= 0) { state.wishlist.splice(idx, 1); toast("ამოღებულია რჩეულებიდან", "error"); }
+  else { state.wishlist.push(id); toast("დამატებულია რჩეულებში"); }
+  saveWish();
+  updateBadges();
+  renderCatalog();
+}
+
+/* ============================================================
+   CHECKOUT
+   ============================================================ */
+function openCheckout() {
+  if (!state.cart.length) return;
+  const summary = document.getElementById("checkoutSummary");
+  const rows = state.cart.map(item => {
+    const p = products.find(x => x.id === item.id);
+    if (!p) return "";
+    const count = item.count || 1;
+    return `<div class="checkout-summary-row"><span>${p.title} (${item.qty} ტოტი × ${count})</span><span>${money(p.price * item.qty * count)}</span></div>`;
+  }).join("");
+  summary.innerHTML = rows + `<div class="checkout-summary-row total"><span>სულ</span><span>${money(cartTotal())}</span></div>`;
+  document.getElementById("checkoutModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCheckout() {
+  document.getElementById("checkoutModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const data = Object.fromEntries(fd.entries());
+  let msg = `🌸 *ახალი შეკვეთა — ვარდის სახლი*\n\n`;
+  msg += `👤 სახელი: ${data.name}\n📞 ტელეფონი: ${data.phone}\n📍 მისამართი: ${data.address}\n`;
+  if (data.date) msg += `📅 თარიღი: ${data.date}\n`;
+  if (data.time) msg += `⏰ დრო: ${data.time}\n`;
+  msg += `\n🛒 *შეკვეთა:*\n`;
+  state.cart.forEach(item => {
+    const p = products.find(x => x.id === item.id);
+    if (p) msg += `• ${p.title} (${p.variety}) — ${item.qty} ტოტი × ${item.count || 1} = ${money(p.price * item.qty * (item.count || 1))}\n`;
+  });
+  msg += `\n💰 *სულ: ${money(cartTotal())}*\n`;
+  if (data.note) msg += `\n📝 კომენტარი: ${data.note}`;
+
+  const url = `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+  toast("შეკვეთა გაიგზავნა WhatsApp-ით!");
+  closeCheckout();
+  state.cart = [];
+  saveCart();
+  updateBadges();
+  renderCart();
+  closeCart();
+});
+
+/* ============================================================
+   CART PANEL OPEN/CLOSE
+   ============================================================ */
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+/* ============================================================
+   EVENT LISTENERS
+   ============================================================ */
+document.getElementById("catalogGrid").addEventListener("click", e => {
+  const qty = e.target.closest("[data-quantity]");
+  if (qty) {
+    state.selectedQty[qty.dataset.id] = Number(qty.dataset.quantity);
+    renderCatalog();
+    return;
+  }
+  const add = e.target.closest("[data-add]");
+  if (add) {
+    addToCart(add.dataset.add, Number(add.dataset.q));
+    return;
+  }
+  const wish = e.target.closest("[data-wish]");
+  if (wish) {
+    toggleWish(wish.dataset.wish);
+    return;
+  }
+  const img = e.target.closest(".zoom-image");
+  if (img) {
+    document.getElementById("lightboxImage").src = img.src;
+    document.getElementById("lightbox").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+});
+
+document.getElementById("search").addEventListener("input", e => {
+  state.searchQuery = e.target.value.trim();
+  renderCatalog();
+});
+
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("[data-filter]");
+  if (!b) return;
+  state.activeFilter = b.dataset.filter;
+  document.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("active", x === b));
+  renderCatalog();
+});
+
+document.getElementById("priceRange").addEventListener("input", e => {
+  state.maxPrice = Number(e.target.value);
+  document.getElementById("priceVal").textContent = state.maxPrice + " ₾";
+  renderCatalog();
+});
+
+document.getElementById("sortSelect").addEventListener("change", e => {
+  state.sort = e.target.value;
+  renderCatalog();
+});
+
+document.getElementById("cartBtn").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+document.getElementById("overlay").addEventListener("click", closeCart);
+
+document.getElementById("cartBody").addEventListener("click", e => {
+  const dec = e.target.closest("[data-cart-dec]");
+  if (dec) { changeCartQty(Number(dec.dataset.cartDec), -1); return; }
+  const inc = e.target.closest("[data-cart-inc]");
+  if (inc) { changeCartQty(Number(inc.dataset.cartInc), 1); return; }
+  const rm = e.target.closest("[data-cart-rm]");
+  if (rm) { removeFromCart(Number(rm.dataset.cartRm)); return; }
+});
+
+document.getElementById("cartCheckout").addEventListener("click", openCheckout);
+document.getElementById("modalClose").addEventListener("click", closeCheckout);
+document.getElementById("checkoutModal").addEventListener("click", e => {
+  if (e.target.id === "checkoutModal") closeCheckout();
+});
+
+document.getElementById("wishBtn").addEventListener("click", () => {
+  if (!state.wishlist.length) { toast("რჩეულები ცარიელია", "error"); return; }
+  const names = state.wishlist.map(id => {
+    const p = products.find(x => x.id === id);
+    return p ? p.title + " (" + p.variety + ")" : "";
+  }).filter(Boolean).join(", ");
+  toast("რჩეულები: " + names);
+});
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  applyTheme(state.theme === "light" ? "dark" : "light");
+});
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  applyLang(state.lang === "ka" ? "en" : "ka");
+});
+
+document.getElementById("closeLightbox").addEventListener("click", () => {
+  document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
+});
+document.getElementById("lightbox").addEventListener("click", e => {
+  if (e.target.id === "lightbox") {
+    document.getElementById("lightbox").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("lightbox").classList.remove("open");
+    closeCheckout();
+    closeCart();
+    document.body.style.overflow = "";
+  }
+});
+
+window.addEventListener("scroll", () => {
+  document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 20);
+}, { passive: true });
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+function startCountdown() {
+  const end = new Date();
+  end.setHours(23, 59, 59, 0);
+  setInterval(() => {
+    const diff = end - new Date();
+    if (diff <= 0) return;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById("cd-h").textContent = String(h).padStart(2, "0");
+    document.getElementById("cd-m").textContent = String(m).padStart(2, "0");
+    document.getElementById("cd-s").textContent = String(s).padStart(2, "0");
+  }, 1000);
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+}
+
+/* ============================================================
+   CONTACT INFO + QR
+   ============================================================ */
+function setupContact() {
+  document.getElementById("phoneLink").textContent = BUSINESS.phoneDisplay;
+  document.getElementById("phoneLink").href = "tel:+" + BUSINESS.phone;
+  document.getElementById("addressText").textContent = BUSINESS.address;
+  document.getElementById("mapButton").href = BUSINESS.mapUrl;
+  document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(BUSINESS.siteUrl);
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  state.theme = store.get("rose_theme", "light");
+  state.lang = store.get("rose_lang", "ka");
+  state.cart = store.get("rose_cart", []);
+  state.wishlist = store.get("rose_wish", []);
+  applyTheme(state.theme);
+  applyLang(state.lang);
+  setupContact();
+  renderCatalog();
+  renderCart();
+  updateBadges();
+  renderFAQ();
+  startCountdown();
+  initReveal();
+}
+init();
+</script>
+</body>
+</html>
